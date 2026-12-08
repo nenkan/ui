@@ -4,12 +4,27 @@ This project contains React components that use the styles from [Nenkan CSS](htt
 
 You can use it as building blocks for a user interface.
 
+## Installation
+
+The components render Nenkan CSS class names, so install the stylesheet too:
+
+```sh
+npm install @nenkan/ui @nenkan/css
+```
+
+```js
+import '@nenkan/css/dist/index.css';
+import { Button } from '@nenkan/ui';
+```
+
+Both packages are on [npmjs.com](https://www.npmjs.com/package/@nenkan/ui) and [GitHub Packages](https://github.com/nenkan/ui/pkgs/npm/ui). To install from GitHub Packages instead, add `@nenkan:registry=https://npm.pkg.github.com` to your project's `.npmrc` (it needs a GitHub token with `read:packages`).
+
 ## Notable layout props
 
 - `Container` supports `variant="fixed" | "fluid"`.
 - `Header` supports `containerVariant="fixed" | "fluid"` and `innerClassName`.
 
-You can see the production storybook at https://www.nen-kan.com/ui
+The Storybook is not published online right now; run it locally from `storybook/`.
 
 ## Contributing
 
@@ -69,9 +84,16 @@ To facilitate development, use the following to have your code changes automatic
 npm run build:watch
 ```
 
-## Publication to NPM
+## Publication
 
-Only the directory `dist` should be published to NPM.
+Only the directory `dist` is published. Each command builds it first:
+
+```
+npm run release       # GitHub Packages (the .npmrc in this repo points @nenkan there)
+npm run release:npm   # npmjs.com, as a public package
+```
+
+`release:npm` needs `npm login --registry=https://registry.npmjs.org` once, as a maintainer of the `@nenkan` scope on npmjs.com (`nbkhope`), and asks for 2FA approval in the browser.
 
 ## NPM Linking
 
