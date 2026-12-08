@@ -24,7 +24,7 @@ Both packages are on [npmjs.com](https://www.npmjs.com/package/@nenkan/ui) and [
 - `Container` supports `variant="fixed" | "fluid"`.
 - `Header` supports `containerVariant="fixed" | "fluid"` and `innerClassName`.
 
-The Storybook is not published online right now; run it locally from `storybook/`.
+See every component in the Storybook: https://nenkan.github.io/ui/ (published from `storybook/` on every push to `master`).
 
 ## Contributing
 

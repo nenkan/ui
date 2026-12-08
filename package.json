@@ -13,7 +13,7 @@
   },
   "type": "module",
   "author": "nenkan",
-  "homepage": "https://www.nen-kan.com/ui",
+  "homepage": "https://nenkan.github.io/ui/",
   "license": "MIT",
   "dependencies": {
     "classnames": "^2.5.1",
