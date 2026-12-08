@@ -25,8 +25,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "26.13.0"
-      # Both package.json files install @nenkan/css from GitHub Packages.
-      - run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> .npmrc
+      # Both package.json files install @nenkan/css from GitHub Packages. The
+      # token goes in ~/.npmrc so it also applies to storybook/, which has its own .npmrc.
+      - run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> ~/.npmrc
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
       - run: npm ci
