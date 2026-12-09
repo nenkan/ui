@@ -1,5 +1,5 @@
 import React from 'react';
-import Notice from '../../../src/notice';
+import Notice from '#/ui/notice';
 import '@nenkan/css/notice.scss';
 
 export default {

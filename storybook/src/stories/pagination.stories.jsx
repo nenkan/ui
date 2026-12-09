@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pagination } from '../../../src/pagination';
+import { Pagination } from '#/ui/pagination';
 import '@nenkan/css/pagination.scss';
 
 export default {

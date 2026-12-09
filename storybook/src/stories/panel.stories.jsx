@@ -1,4 +1,4 @@
-import Panel from '../../../src/panel';
+import Panel from '#/ui/panel';
 import '@nenkan/css/panel.scss';
 
 export default {
