@@ -1,5 +1,5 @@
-import MarkdownRegion from '../../../src/markdown-region';
-import markdownTest from './TEST.md.js';
+import MarkdownRegion from '#/ui/markdown-region';
+import markdownTest from '#/src/stories/TEST.md.js';
 import '@nenkan/css/markdown-region.scss';
 
 export default {

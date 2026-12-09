@@ -1,4 +1,4 @@
-import Button from '../../../src/button';
+import Button from '#/ui/button';
 import '@nenkan/css/button.scss';
 import { expect, userEvent, within } from 'storybook/test';
 

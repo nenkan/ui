@@ -1,63 +1,52 @@
-name: Deploy to GitHub Pages
+name: Deploy Storybook to GitHub Pages
 
+# Publishes the Storybook to https://nenkan.github.io/ui/ (the package's
+# homepage). Storybook's static build uses relative paths, so it works
+# from the /ui/ subpath without a base-path setting.
+# Manual only, to save GitHub Actions minutes: run it from the Actions tab
+# ("Run workflow") or with `gh workflow run pages.yml -R nenkan/ui` after
+# changing what it publishes.
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["master"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
 jobs:
-  # Build job
-  build-and-deploy:
-    if: false # Skip this workflow for now because the /ui/ infix isnt getting added to storybook static website build
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      # - name: Setup Pages
-      #   uses: actions/configure-pages@v2
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: "25"
-      - run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> .npmrc
-        working-directory: storybook
+          node-version: "26.13.0"
+      # Both package.json files install @nenkan/css from GitHub Packages. The
+      # token goes in ~/.npmrc so it also applies to storybook/, which has its own .npmrc.
+      - run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> ~/.npmrc
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
-      - name: Build
+      - run: npm ci
+      - run: npm ci
         working-directory: storybook
-        run: |
-          npm ci
-          cd ..
-          npm ci
-          npm run build
-          cd storybook
-          STORYBOOK_BASE_HREF=/ui/ npm run build-storybook
-      - name: Deploy
-        run: aws s3 cp storybook-static/ s3://www.nen-kan.com/ui/ --endpoint-url=http://us-southeast-1.linodeobjects.com --profile www.nen-kan.com --recursive --acl public-read
+      - run: npm run build-storybook
         working-directory: storybook
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: "us"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: storybook/storybook-static
 
-      # - name: Upload artifact
-      #   uses: actions/upload-pages-artifact@v1
-      #   with:
-      #     path: './storybook-static'
-      # - name: Deploy to GitHub Pages
-      #   id: deployment
-      #   uses: actions/deploy-pages@v1
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

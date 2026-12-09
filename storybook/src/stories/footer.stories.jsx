@@ -1,4 +1,4 @@
-import Footer from '../../../src/footer';
+import Footer from '#/ui/footer';
 import '@nenkan/css/footer.scss';
 
 export default {
