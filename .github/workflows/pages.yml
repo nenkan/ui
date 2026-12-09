@@ -3,9 +3,10 @@ name: Deploy Storybook to GitHub Pages
 # Publishes the Storybook to https://nenkan.github.io/ui/ (the package's
 # homepage). Storybook's static build uses relative paths, so it works
 # from the /ui/ subpath without a base-path setting.
+# Manual only, to save GitHub Actions minutes: run it from the Actions tab
+# ("Run workflow") or with `gh workflow run pages.yml -R nenkan/ui` after
+# changing what it publishes.
 on:
-  push:
-    branches: ["master"]
   workflow_dispatch:
 
 permissions:
