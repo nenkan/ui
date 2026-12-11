@@ -7,22 +7,23 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: setup node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "25"
-      - run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> .npmrc
+          node-version: "26.13.0"
+      - run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> ~/.npmrc
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
       - run: npm ci
         working-directory: .
       - run: npm ci
         working-directory: storybook
-      - run: npx playwright install --with-deps
+      # The tests run in Chromium only (storybook/vite.config.ts).
+      - run: npx playwright install --with-deps chromium
         working-directory: storybook
       - run: npm run build-storybook
         working-directory: storybook

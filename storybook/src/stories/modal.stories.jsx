@@ -1,5 +1,5 @@
 import React from 'react';
-import Modal from '../../../src/modal';
+import Modal from '#/ui/modal';
 import '@nenkan/css/modal.scss';
 
 export default {
